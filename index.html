@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="main.js"></script>
+    <title>Untitle</title>
+</head>
+<body>
+    <!-- 시계 -->
+    <div class="time_box">
+        <span class='hour'>00</span>
+        <span class='seperator'>:</span>
+        <span class='minute'>00</span>
+        <span class='seperator'>:</span>
+        <span class='second'>00</span>
+    </div>
+
+    <div class="container">
+        <!-- 제목 -->
+        <div class="web_title">
+            <h1 class="title">UNTITLE</h1>
+            <p class="subtitle">나만의 스마트 홈페이지</p>
+        </div>
+        <!-- 검색바 -->
+        <div class="search_box">
+            <img src="https://cdn-icons-png.flaticon.com/128/54/54481.png" alt="검색"
+            class="search_icon"> <input type="text" class="search"
+            placeholder="검색 및 URL 입력">
+        </div>
+        <!-- 즐찾 추가 버튼 -->
+        <button class="add_bookmark_button">
+            ➕ 즐겨찾기 추가
+        </button>
+        <div class="bookmarks_container">
+            <h2 class="bookmarks_title">⭐ 즐겨찾기</h2>
+            <div class="bookmarks_grid">
+                <!-- JavaScript로 즐겨찾기 항목 추가 -->
+            </div>
+        </div>
+
+        <!-- 즐찾 팝업창 -->
+        <div class="modal">
+            <div class="modal_content">
+                <h2>📃새 즐겨찾기 추가</h2>
+                <!-- 사이트 이름 입력 -->
+                <div class="input_group">
+                    <label for="">사이트 이름</label>
+                    <input type="text" class="siteName" placeholder="예 : 유튜브">
+                </div>
+                <!-- 사이트 URL 입력 -->
+                <div class="input_group">
+                    <label for="">사이트 URL</label>
+                    <input type="text" class="siteUrl" placeholder="예 : youtube.com">
+                </div>
+            <!-- 버튼들 -->
+            <div class="modal_button">
+                <button class="saveBtn">저장</buttton>
+                <button class="cancelBtn">취소</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

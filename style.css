@@ -1,0 +1,341 @@
+/* 기본 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(180deg,rgba(255, 255, 255, 1)
+    0%,rgb(58, 57, 57) 100%);
+}
+
+/* 시계영역 */
+.time_box {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    padding-top: 50px;
+}
+
+.seperator {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0.2;
+    }
+}
+
+/* 메인 */
+.container {
+    max-width: 900px;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+/* 제목영역 */
+.web_title {
+    text-align: center;
+    margin: 50px 0 70px 0;
+    cursor: default;
+}
+
+.title {
+    font-size: 60px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+}
+
+.title:hover {
+    transform: translateY(-2px);
+}
+
+.subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    opacity: 0.5;
+}
+
+/* 검색바 */
+.search_box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 30px;
+    padding: 18px 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    transition: 0.3s;
+}
+
+.search {
+    width: 100%;
+    font-size: 20px;
+    border: none;
+    outline: none;
+    color: #333;
+}
+
+.search::placeholder {
+    color: #ddd;
+}
+
+.search_icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 15px;
+}
+
+/* 검색바에 마우스 올렸을 때 */
+.search_box:hover {
+    background: #ffffffe1;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+@keyframes vibrate {
+    0% {
+        transform: translateY(0);
+    }
+    20% {
+        transform: translateY(-5px);
+    }
+    40% {
+        transform: translateY(4px);
+    }
+    60% {
+        transform: translateY(-3px);
+    }
+    80% {
+        transform: translateY(2px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.add_bookmark_button {
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px;
+    margin: 20px 0px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add_bookmark_button:hover {
+    background: #ffffffe1;
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.add_bookmark_button:active {
+    transform: translateY(0.5px);
+}
+
+/* 팝업창 */
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(1px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal_content {
+    background: #fff;
+    padding: 35px;
+    border-radius: 35px;
+    width: 90%;
+    max-width: 420px;
+    color: #333;
+    box-shadow: 0 15px 50px rgb(29, 29, 29);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal_content h2 {
+    color: #000000;
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.input_group {
+    margin-bottom: 15px;
+}
+
+.input_group label {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.input_group input {
+    width: 70%;
+    padding: 5px 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input_group input:focus {
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 모달 버튼 */
+.modal_button {
+    display: flex;
+    gap: 8px;
+    justify-content: end;
+    margin-top: 20px;
+}
+
+.modal_button button {
+    padding: 5px 15px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.saveBtn:hover {
+    background: #d3d3d3;
+    box-shadow: 0 4px 15px rgb(0, 0, 0);
+    transform: translateY(-3px)
+}
+
+.cancelBtn:hover {
+    background: #e65050;
+    box-shadow: 0 4px 15px rgb(0, 0, 0);
+    transform: translateY(-3px)
+}
+
+.error {
+    border: 2px solid #e74c3c !important;
+    animation: vibrate 0.3s ease-in-out;
+}
+
+.error .search::placeholder {
+    color: #ff6b6b;
+}
+
+/* 즐찾 카드 */
+.bookmarks_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.bookmark_card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: 0.3s;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.bookmark_card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.bookmark_card a {
+    text-decoration: none;
+    color: #333;
+}
+
+.bookmark_icon {
+    font-size: 50px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+}
+
+.bookmark_name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    word-break: break-word;
+}
+
+.delete_btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ff4757;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 2px 8px rgba(255, 17, 87, 0.3);
+    opacity: 0;
+}
+
+.bookmark_card:hover .delete_btn {
+    opacity: 1;
+}
+
+.delete_btn:hover {
+    background: #ff3838;
+    transform: scale(1.15);
+}
+
+.bookmarks_title {
+    margin-bottom: 30px;
+}
